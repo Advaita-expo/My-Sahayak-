@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sahayak - Premium Domestic Staffing Solutions</title>
+    <!-- LottieFiles CDN for animated icons -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    @media (max-width: 640px) {
+        .hero-btns button:first-child {
+            margin-bottom: 1.5rem !important;
+        }
+    }
+    @media (max-width: 640px) {
+        .hero-btns {
+            gap: 1.5rem !important;
+        }
+    }
+    /* Responsive hero GIF for mobile */
+    @media (max-width: 640px) {
+        .hero-bg-gif {
+            height: 320px !important;
+            object-fit: cover !important;
+            min-height: 220px !important;
+        }
+        .hero-section {
+            min-height: 340px !important;
+            padding-top: 2.5rem !important;
+            padding-bottom: 2.5rem !important;
+        }
+    }
+    /* Responsive agent GIF */
+    @media (max-width: 640px) {
+        .agent-gif {
+            max-width: 80px !important;
+            width: 100% !important;
+        }
+    }
+    /* Responsive tweaks for mobile view */
+    @media (max-width: 640px) {
+        .about-card-pro, .service-card, .training-card-animated {
+            padding: 1.25rem 0.75rem 1rem 0.75rem !important;
+            border-radius: 0.75rem !important;
+        }
+        .about-card-title, .service-card h3, .training-card-animated h3 {
+            font-size: 1rem !important;
+        }
+        .about-card-icon, .service-card img {
+            width: 2.2rem !important;
+            height: 2.2rem !important;
+        }
+        .logo-header { width: 2rem !important; height: 2rem !important; }
+        .logo-footer { width: 1.5rem !important; height: 1.5rem !important; }
+    }
+    /* Animated maroon border for Training cards on hover (border only) */
+    .training-card-animated {
+        position: relative;
+        z-index: 1;
+        overflow: visible;
+    }
+    .training-card-animated::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        border-radius: 1rem;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+        border: 3px solid transparent;
+        background: linear-gradient(270deg, #7a0f18, #800000, #d9a24a, #7a0f18);
+        background-size: 400% 400%;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        animation: trainingBorderMove 2.5s linear infinite;
+        z-index: 2;
+        box-sizing: border-box;
+    }
+    .training-card-animated:hover::before {
+        opacity: 1;
+    }
+    @keyframes trainingBorderMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    /* Professional About cards styling */
+    .about-card-pro {
+        background: linear-gradient(135deg, #f5f8ff 0%, #f8fafc 100%);
+        box-shadow: 0 8px 32px rgba(122,15,24,0.08), 0 1.5px 8px rgba(0,0,0,0.04);
+        border: none !important;
+        padding: 2.5rem 2rem 2rem 2rem;
+        border-radius: 1.5rem;
+        transition: box-shadow 0.3s;
+    }
+    .about-card-pro:hover {
+        box-shadow: 0 16px 48px rgba(122,15,24,0.12), 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .about-card-icon {
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e3eafc 0%, #f8fafc 100%);
+        box-shadow: 0 2px 12px rgba(122,15,24,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+    }
+    .about-card-title {
+        font-size: 1.35rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.01em;
+    }
+    /* Animated maroon border for Service cards on hover (border only) */
+    .service-card-animated {
+        position: relative;
+        z-index: 1;
+        overflow: visible;
+    }
+    .service-card-animated::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        border-radius: 1rem;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+        border: 3px solid transparent;
+        background: linear-gradient(270deg, #7a0f18, #800000, #d9a24a, #7a0f18);
+        background-size: 400% 400%;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        animation: serviceBorderMove 2.5s linear infinite;
+        z-index: 2;
+        box-sizing: border-box;
+    }
+    .service-card-animated:hover::before {
+        opacity: 1;
+    }
+    @keyframes serviceBorderMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    /* Animated maroon border for About cards on hover (border only) */
+    .about-card-animated {
+        position: relative;
+        z-index: 1;
+        overflow: visible;
+    }
+    .about-card-animated::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        border-radius: 1rem;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+        border: 3px solid transparent;
+        background: linear-gradient(270deg, #7a0f18, #800000, #d9a24a, #7a0f18);
+        background-size: 400% 400%;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        animation: aboutBorderMove 2.5s linear infinite;
+        z-index: 2;
+        box-sizing: border-box;
+    }
+    .about-card-animated:hover::before {
+        opacity: 1;
+    }
+    @keyframes aboutBorderMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    :root{ --brand-maroon:#7a0f18; --brand-deep:#800000; --accent-gold:#d9a24a; --muted:#ffd6d6; --surface:#ffffff }
+    .gradient-bg {
+        background: linear-gradient(135deg, var(--brand-deep) 0%, #a0522d 100%);
+        position: relative;
+        z-index: 1;
+    }
+        /* Animated border for testimonial card */
+        .animated-border {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .animated-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            padding: 2px;
+            background: linear-gradient(270deg, #7a0f18, #d9a24a, #800000, #ffd6d6, #7a0f18);
+            background-size: 400% 400%;
+            animation: borderMove 4s linear infinite;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .animated-border > * {
+            position: relative;
+            z-index: 3;
+        }
+        /* Remove inner overlay so border animation is visible */
+        @keyframes borderMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    .hero-bg-gif {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.18;
+        z-index: 0;
+        pointer-events: none;
+    }
+    /* Buttons */
+    .btn-primary{ background:var(--surface); color:var(--brand-deep); padding:0.75rem 2rem; border-radius:0.75rem; font-weight:600; box-shadow:0 6px 18px rgba(0,0,0,0.12); border:none; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease; }
+    .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(0,0,0,0.18); }
+    .btn-secondary{ background:transparent; color:var(--surface); padding:0.7rem 1.75rem; border-radius:0.75rem; border:2px solid rgba(255,255,255,0.18); font-weight:600; cursor:pointer; transition:background .18s ease, color .18s ease; }
+    .btn-secondary:hover{ background:rgba(255,255,255,0.06); }
+    .service-card { transition: all 0.3s ease; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .pricing-card { transition: all 0.3s ease; }
+        .pricing-card:hover { transform: translateY(-5px); }
+        .nav-link { transition: color 0.3s ease; }
+    .nav-link:hover { color: #800000; }
+    /* Logo image sizing */
+    .logo-small { width: 2rem; height: 2rem; }
+    .logo-medium { width: 2.5rem; height: 2.5rem; }
+    /* Header/footer logo utilities */
+    .logo-header { width: 7rem; height: 7rem; }
+    .logo-footer { width: 6rem; height: 6rem; }
+    .logo-header-img, .logo-footer-img { object-fit: contain; display: block; }
+    @media (max-width: 1440px) {
+        .logo-header { width: 6.5rem; height: 6.5rem; }
+        .logo-footer { width: 5.5rem; height: 5.5rem; }
+    }
+    @media (max-width: 1280px) {
+        .logo-header { width: 6rem; height: 6rem; }
+        .logo-footer { width: 5rem; height: 5rem; }
+    }
+    @media (max-width: 768px) {
+        .logo-header { width: 4rem; height: 4rem; }
+        .logo-footer { width: 3rem; height: 3rem; }
+    }
+    @media (max-width: 640px) {
+        .logo-header { width: 3rem; height: 3rem; }
+        .logo-footer { width: 2.25rem; height: 2.25rem; }
+    }
+    </style>
+</head>
+<body class="bg-[#800000]">
+    <!-- Navigation -->
+    <nav class="bg-[#800000] shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center">
+                            <div class="rounded-lg flex items-center justify-center mr-3 overflow-hidden logo-header">
+                                <img src="Screenshot 2025-09-13 232706.png" alt="My Sahayak logo" class="w-full h-full object-contain logo-header-img">
+                            </div>
+ 
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#services" class="nav-link text-white hover:text-[#ffd6d6] px-3 py-2 text-sm font-medium">Services</a>
+                        <a href="#pricing" class="nav-link text-white hover:text-[#ffd6d6] px-3 py-2 text-sm font-medium">Pricing</a>
+                        <a href="#training" class="nav-link text-white hover:text-[#ffd6d6] px-3 py-2 text-sm font-medium">Training</a>
+                        <a href="#verification" class="nav-link text-white hover:text-[#ffd6d6] px-3 py-2 text-sm font-medium">Background Verification</a>
+                        <a href="#agents" class="nav-link text-white hover:text-[#ffd6d6] px-3 py-2 text-sm font-medium">Agents Programs</a>
+                        <a href="#testimonials" class="nav-link text-white hover:text-[#ffd6d6] px-3 py-2 text-sm font-medium">Testimonials</a>
+                        <a href="#contact" class="nav-link text-white hover:text-[#ffd6d6] px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-blue-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-[#800000]">Services</a>
+                <a href="#pricing" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-[#800000]">Pricing</a>
+                <a href="#training" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-[#800000]">Training</a>
+                <a href="#verification" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-[#800000]">Background Verification</a>
+                <a href="#agents" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-[#800000]">Agents Programs</a>
+                <a href="#testimonials" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-[#800000]">Testimonials</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-[#800000]">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-40" style="position:relative; overflow:hidden; background:transparent; min-height:700px;">
+    <img src="https://static01.nyt.com/images/2017/05/13/well/cleaning_mobile/cleaning_mobile-jumbo-v2.gif" alt="Cleaning animation" class="hero-bg-gif" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:1; z-index:0; pointer-events:none;" aria-hidden="true">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center relative z-10">
+                <div style="background:rgba(255,255,255,0.72); border-radius:1.5rem; display:inline-block; padding:2.5rem 2rem 2rem 2rem; box-shadow:0 8px 32px rgba(0,0,0,0.10);">
+                                <h1 class="text-4xl md:text-6xl font-bold mb-6" style="color:#800000; text-shadow:0 2px 12px rgba(0,0,0,0.12);">
+                                    <span id="typing-hero"></span>
+                                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto" style="color:#333; text-shadow:0 1px 8px rgba(0,0,0,0.10);">Professional, trained, and verified domestic staff for elite households. Currently serving Mumbai, expanding to Delhi NCR soon.</p>
+                <div class="space-x-4">
+                    <div class="hero-btns flex flex-col items-center gap-4 md:flex-row md:gap-4">
+                        <button onclick="scrollToSection('services')" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">Explore Services</button>
+                        <button onclick="scrollToSection('agents')" class="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition duration-300">Agent Opportunities</button>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-4xl mx-auto">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-12 tracking-tight">About Our Mission</h2>
+                <div class="grid md:grid-cols-3 gap-10 text-left">
+                    <div class="about-card-pro flex flex-col items-start about-card-animated w-full">
+                        <div class="about-card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c1.657 0 3-1.343 3-3S13.657 5 12 5s-3 1.343-3 3 1.343 3 3 3zm0 2c-2.67 0-8 1.34-8 4v2a1 1 0 001 1h14a1 1 0 001-1v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+                        <div class="about-card-title text-blue-800">Experienced Team</div>
+                        <p class="text-gray-700 leading-relaxed">We are an experienced team of professionals with decades of <span style="color:#b91c1c; font-weight:600;">global & domestic experience in training, recruitment and staffing</span></p>
+                    </div>
+                    <div class="about-card-pro flex flex-col items-start about-card-animated w-full">
+                        <div class="about-card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87M12 4v4m0 0V4m0 4a4 4 0 00-4 4v4a4 4 0 004 4 4 4 0 004-4v-4a4 4 0 00-4-4z"/></svg></div>
+                        <div class="about-card-title text-purple-800">Market Need</div>
+                        <p class="text-gray-700 leading-relaxed">Many Indians are facing an <span style="color:#b91c1c; font-weight:600;">acute shortage of trained manpower</span> to fulfill their domestic staffing needs</p>
+                    </div>
+                    <div class="about-card-pro flex flex-col items-start about-card-animated w-full">
+                        <div class="about-card-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" width="28" height="28"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                        <div class="about-card-title text-green-800">Our Solution</div>
+                        <p class="text-gray-700 leading-relaxed">We aim to provide highly trained cooks, maids and other domestic workers who will come with our <span style="color:#b91c1c; font-weight:600;">high-end training & guarantee of excellence</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Professional Services</h2>
+                <p class="text-xl text-gray-600">Comprehensive domestic staffing solutions with verified, trained professionals</p>
+            </div>
+            <div class="flex justify-center mb-8">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Professional Chef -->
+                <div class="service-card service-card-animated bg-white p-6 rounded-lg shadow-md">
+                    <div class="mb-4 flex justify-center">
+                        <img src="Indian maharaj cook .png" alt="Professional Cook" style="max-width:64px; border-radius:0.75rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Professional Cooks</h3>
+                    <p class="text-gray-600">Expert culinary staff trained in hygiene standards, various cuisines, and dietary requirements</p>
+                </div>
+                
+                <!-- Housekeeper -->
+                <div class="service-card service-card-animated bg-white p-6 rounded-lg shadow-md">
+                    <div class="mb-4 flex justify-center">
+                        <img src="Indian maid graphic  - Copy.png" alt="Housekeeper/Maid" style="max-width:64px; border-radius:0.75rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Housekeepers & Maids</h3>
+                    <p class="text-gray-600">Experienced cleaning professionals including trained Housekeepers for comprehensive homecare</p>
+                </div>
+                
+                <!-- Nannies -->
+                <div class="service-card service-card-animated bg-white p-6 rounded-lg shadow-md">
+                    <div class="mb-4 flex justify-center">
+                        <img src="Indian nanny graphic.png" alt="Nanny" style="max-width:64px; border-radius:0.75rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Nannies</h3>
+                    <p class="text-gray-600">Qualified childcare specialists for infants, toddlers, and children with early development training</p>
+                </div>
+                
+                <!-- Aayas -->
+                <div class="service-card service-card-animated bg-white p-6 rounded-lg shadow-md">
+                    <div class="mb-4 flex justify-center">
+                        <img src="common Indian aaya i.png" alt="Aaya" style="max-width:64px; border-radius:0.75rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Aayas</h3>
+                    <p class="text-gray-600">Traditional caregivers specializing in newborn care, postpartum support, and infant health management</p>
+                </div>
+                
+                <!-- Nurses -->
+                <div class="service-card service-card-animated bg-white p-6 rounded-lg shadow-md">
+                    <div class="mb-4 flex justify-center">
+                        <img src="Indian aaya assistin.png" alt="Nurse" style="max-width:64px; border-radius:0.75rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Nurses</h3>
+                    <p class="text-gray-600">Compassionate caregivers trained in elderly care, medication management, and health monitoring</p>
+                </div>
+                
+                <!-- Drivers -->
+                <div class="service-card service-card-animated bg-white p-6 rounded-lg shadow-md">
+                    <div class="mb-4 flex justify-center">
+                        <img src="Indian driver graphi.png" alt="Professional Driver" style="max-width:64px; border-radius:0.75rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Professional Drivers</h3>
+                    <p class="text-gray-600">Licensed and experienced drivers for personal transportation with clean driving records</p>
+                </div>
+                
+                <!-- Restaurant Staff -->
+                <div class="service-card service-card-animated bg-white p-6 rounded-lg shadow-md">
+                    <div class="mb-4 flex justify-center">
+                        <img src="Indian restaurant st.png" alt="Restaurant Service Staff" style="max-width:64px; border-radius:0.75rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Restaurant Service Staff</h3>
+                    <p class="text-gray-600">Trained hospitality staff for restaurants, events, and commercial food service operations</p>
+                </div>
+                
+                <!-- Japa Maid -->
+                <div class="service-card service-card-animated bg-white p-6 rounded-lg shadow-md">
+                    <div class="mb-4 flex justify-center">
+                        <img src="Indian manager illus.png" alt="Japa Maid" style="max-width:64px; border-radius:0.75rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Japa Maid</h3>
+                    <p class="text-gray-600">Revolves around the newborn baby's care, mother's postpartum support and other household chores</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Service Levels & Pricing</h2>
+                <p class="text-xl text-gray-600">Transparent pricing structure for all service categories</p>
+            </div>
+            
+            <!-- Full-Time Services -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-semibold text-center mb-8">Full-Time Services (24 Hours)</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Premium -->
+                    <div class="pricing-card bg-gradient-to-br from-yellow-400 to-orange-500 text-white p-8 rounded-lg shadow-lg">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold mb-2">A</div>
+                            <h4 class="text-2xl font-bold mb-4">Premium</h4>
+                            <div class="text-4xl font-bold mb-2">₹50,000</div>
+                            <p class="text-lg mb-4">per month</p>
+                            <p class="text-lg font-semibold">5+ Years Experience</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Standard -->
+                    <div class="pricing-card bg-gradient-to-br from-blue-500 to-purple-600 text-white p-8 rounded-lg shadow-lg relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-4 py-1 rounded-full text-sm font-bold">POPULAR</div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold mb-2">B</div>
+                            <h4 class="text-2xl font-bold mb-4">Standard</h4>
+                            <div class="text-4xl font-bold mb-2">₹40,000</div>
+                            <p class="text-lg mb-4">per month</p>
+                            <p class="text-lg font-semibold">3-5 Years Experience</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Basic -->
+                    <div class="pricing-card bg-gradient-to-br from-green-500 to-teal-600 text-white p-8 rounded-lg shadow-lg">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold mb-2">C</div>
+                            <h4 class="text-2xl font-bold mb-4">Basic</h4>
+                            <div class="text-4xl font-bold mb-2">₹30,000</div>
+                            <p class="text-lg mb-4">per month</p>
+                            <p class="text-lg font-semibold">1-3 Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Part-Time Services -->
+            <div>
+                <h3 class="text-2xl font-semibold text-center mb-8">Part-Time Services</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="pricing-card bg-gray-100 p-8 rounded-lg shadow-md text-center">
+                        <div class="text-4xl font-bold mb-4 text-gray-400">4</div>
+                        <h4 class="text-xl font-semibold mb-4">4 Hours</h4>
+                        <p class="text-lg text-gray-600 font-semibold">Coming Soon</p>
+                    </div>
+                    <div class="pricing-card bg-gray-100 p-8 rounded-lg shadow-md text-center">
+                        <div class="text-4xl font-bold mb-4 text-gray-400">8</div>
+                        <h4 class="text-xl font-semibold mb-4">8 Hours</h4>
+                        <p class="text-lg text-gray-600 font-semibold">Coming Soon</p>
+                    </div>
+                    <div class="pricing-card bg-gray-100 p-8 rounded-lg shadow-md text-center">
+                        <div class="text-4xl font-bold mb-4 text-gray-400">12</div>
+                        <h4 class="text-xl font-semibold mb-4">12 Hours</h4>
+                        <p class="text-lg text-gray-600 font-semibold">Coming Soon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Section -->
+    <section id="training" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Comprehensive Training Program</h2>
+                <p class="text-xl text-gray-600">Professional development and skill enhancement for all domestic staff</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- General Training -->
+                <div class="bg-white p-8 rounded-lg shadow-md training-card-animated">
+                    <h3 class="text-xl font-semibold mb-6 text-blue-600">General Training</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Personal grooming and hygiene standards</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Language basics and professional communication</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Emergency situation response protocols</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Basic first aid and safety training</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Professional communication and respect</li>
+                    </ul>
+                </div>
+                <!-- Elderly & Baby Care Training -->
+                <div class="bg-white p-8 rounded-lg shadow-md training-card-animated">
+                    <h3 class="text-xl font-semibold mb-6 text-teal-600">Elderly & Baby Care Training</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Specialized elderly care techniques</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Senior citizen care and management</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Medication management and reminders</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Infant and toddler nutrition basics</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Safe baby handling and hygiene</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Early childhood stimulation activities</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Emergency protocols for elderly and infants</li>
+
+
+                    </ul>
+                </div>
+                <!-- Household Skills -->
+                <div class="bg-white p-8 rounded-lg shadow-md training-card-animated">
+                    <h3 class="text-xl font-semibold mb-6 text-purple-600">Household Skills</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Punctuality and professional time management</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Professional bed making</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Advanced dusting and cleaning methods</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Mopping techniques and floor care</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Vacuum cleaner operation</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Surface-specific cleaning</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Bathroom cleaning and sanitization</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Utensil washing and kitchen hygiene</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Stain removal and fabric care</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Ironing and garment care</li>
+                    </ul>
+                </div>
+                <!-- Specialized Cook Training -->
+                <div class="bg-white p-8 rounded-lg shadow-md training-card-animated">
+                    <h3 class="text-xl font-semibold mb-6 text-orange-600">Specialized Cook Training</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Vegetable washing and preparation</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Kitchen cleanliness and hygiene</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Food hygiene and safety protocols</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Raw and cooked food separation practices</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Proper usage of oils and spice management</li>
+                         <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Using air fryer instead of oil frying</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span>Advanced cooking - International and specialty dishes</li>
+                    </ul>
+                </div>
+                       
+
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Background Verification Section -->
+    <section id="verification" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Secure & Trusted Background Verification</h2>
+                <p class="text-xl text-gray-600">Ensuring safety and reliability through comprehensive police checks, Aadhaar validation, reference verification, and document authentication.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6 bg-blue-50 rounded-lg">
+                    <div class="mb-4 flex justify-center">
+                        <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExeWw3ejFmbmRtczFuMHl5d2ViczVhZnd6cmk1eGxicWwzdnNkejhlMiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/lwdArutvbQTeuBDEBZ/giphy.gif" alt="Police verification animation" style="max-width:56px; border-radius:0.5rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Police Verification</h3>
+                    <p class="text-gray-600">Comprehensive police background checks</p>
+                </div>
+                <div class="text-center p-6 bg-green-50 rounded-lg">
+                    <div class="mb-4 flex justify-center">
+                        <img src="https://cdn-icons-gif.flaticon.com/15747/15747199.gif" alt="Aadhaar verification animation" style="max-width:56px; border-radius:0.5rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Aadhaar Verification</h3>
+                    <p class="text-gray-600">Aadhaar verification and validation</p>
+                </div>
+                <div class="text-center p-6 bg-purple-50 rounded-lg">
+                    <div class="mb-4 flex justify-center">
+                        <img src="https://cdn-icons-gif.flaticon.com/13896/13896762.gif" alt="Reference check animation" style="max-width:56px; border-radius:0.5rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Reference Checks</h3>
+                    <p class="text-gray-600">Previous employer reference checks</p>
+                </div>
+                <div class="text-center p-6 bg-orange-50 rounded-lg">
+                    <div class="mb-4 flex justify-center">
+                        <img src="https://i.pinimg.com/originals/f4/20/4e/f4204ec08a2891d74da76de4b0257696.gif" alt="Document authentication animation" style="max-width:56px; border-radius:0.5rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Document Authentication</h3>
+                    <p class="text-gray-600">Document authentication and verification</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Program Section -->
+    <section id="agents" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Agents & Partnership Program</h2>
+                <p class="text-xl text-gray-600 mb-8">Join our growing network of successful domestic staffing partners</p>
+                
+                <div class="bg-white p-12 rounded-lg shadow-md max-w-2xl mx-auto">
+                    <div class="mb-6 flex justify-center">
+                        <img src="https://cdn.dribbble.com/userupload/21454162/file/original-68e23b85be539e9e9c923bb34958a41b.gif" alt="Agent Program Graphic" class="agent-gif" style="max-width:140px; width:100%; border-radius:1rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);">
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Coming Soon</h3>
+                    <p class="text-gray-600 text-lg">The Agents & Partnership Program details will be available soon. Stay tuned for updates!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Client Testimonials</h2>
+                <p class="text-xl text-gray-600">What our satisfied clients have to say about our services</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-50 p-8 rounded-lg shadow-md animated-border">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">C</div>
+                        <div>
+                            <h4 class="font-semibold text-lg">Satisfied Client</h4>
+                            <div class="flex text-yellow-400">
+                                <span>⭐⭐⭐⭐⭐</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-lg italic">"The house staff provided by My Sahayak has exceeded our expectations. Their professionalism, training, and dedication to excellence is truly remarkable. We couldn't be happier with their services."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Contact Us</h2>
+                <p class="text-xl text-gray-300">Get in touch for premium domestic staffing solutions</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Get In Touch</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">📍</span>
+                            <div>
+                                <p class="font-semibold">Service Areas</p>
+                                <p class="text-gray-300">Currently serving Mumbai<br>Expanding to Delhi NCR soon</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">📞</span>
+                            <div>
+                                <p class="font-semibold">Phone</p>
+                                <p class="text-gray-300">Contact details coming soon</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-2xl mr-4">✉️</span>
+                            <div>
+                                <p class="font-semibold">Email</p>
+                                <p class="text-gray-300">info@mysahayak.com</p>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <iframe src="https://www.google.com/maps?q=Alibaug&output=embed" width="100%" height="220" style="border:0; border-radius:1rem; box-shadow:0 2px 12px rgba(0,0,0,0.10);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6">Send us a Message</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <input type="text" placeholder="Your Name" class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:border-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Your Email" class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:border-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <input type="tel" placeholder="Your Phone" class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:border-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <select class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:border-blue-500 focus:outline-none">
+                                <option>Select Service</option>
+                                <option>Professional Cook</option>
+                                <option>Housekeeper</option>
+                                <option>Nanny</option>
+                                <option>Aaya</option>
+                                <option>Nurse</option>
+                                <option>Driver</option>
+                                <option>Restaurant Staff</option>
+                                <option>Japa Maid</option>
+                            </select>
+                        </div>
+                        <div>
+                            <textarea placeholder="Your Message" rows="4" class="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 focus:border-blue-500 focus:outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style="padding-top:1.5rem; padding-bottom:1.5rem;">
+            <div class="text-center">
+                <div class="flex items-center justify-center mb-4">
+                    <div class="w- h-10 rounded-lg flex items-center justify-center mr-3 overflow-hidden logo-footer">
+                        <img src="Screenshot 2025-09-13 232706.png" alt="My Sahayak logo" class="w-full h-full object-contain logo-footer-img">
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400">Premium Domestic Staffing Solutions</p>
+                    </div>
+                </div>
+                <p class="text-gray-400">&copy; 2025 My Sahayak. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Typing animation for hero headline
+        const typingText = "Premium Domestic Staffing Solutions";
+        const typingTarget = document.getElementById("typing-hero");
+        let typingIndex = 0;
+        function typeHeroText() {
+            if (typingIndex <= typingText.length) {
+                typingTarget.textContent = typingText.slice(0, typingIndex);
+                typingIndex++;
+                setTimeout(typeHeroText, 55);
+            }
+        }
+        typeHeroText();
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-xl');
+            } else {
+                nav.classList.remove('shadow-xl');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e9571b324eb87c',t:'MTc1Nzc4NDI4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
